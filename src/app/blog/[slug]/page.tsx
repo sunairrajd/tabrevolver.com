@@ -478,6 +478,32 @@ export default async function BlogPostPage({
                         </p>
                       </div>
                     )}
+
+                    {section.image && (
+                      <figure
+                        className={`pt-2 ${
+                          section.image.compact ? "mx-auto max-w-sm" : ""
+                        }`}
+                      >
+                        <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#FAFAFA] p-2 shadow-xs">
+                          <Image
+                            src={section.image.src}
+                            alt={section.image.alt}
+                            width={section.image.width}
+                            height={section.image.height}
+                            sizes={
+                              section.image.compact
+                                ? "(max-width: 640px) 100vw, 384px"
+                                : "(max-width: 768px) 100vw, 768px"
+                            }
+                            className="h-auto w-full rounded-xl object-cover"
+                          />
+                        </div>
+                        <figcaption className="mt-2.5 text-center text-xs text-neutral-500">
+                          {section.image.caption}
+                        </figcaption>
+                      </figure>
+                    )}
                   </section>
                 ))}
 

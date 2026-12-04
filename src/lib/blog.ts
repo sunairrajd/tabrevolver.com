@@ -3,6 +3,15 @@ export interface BlogStep {
   detail: string;
 }
 
+export interface BlogSectionImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  compact?: boolean;
+}
+
 export interface BlogSection {
   id: string;
   heading: string;
@@ -10,6 +19,7 @@ export interface BlogSection {
   paragraphs: string[];
   bullets?: string[];
   steps?: BlogStep[];
+  image?: BlogSectionImage;
   callout?: {
     title: string;
     body: string;
@@ -74,9 +84,9 @@ export const BLOG_POSTS: BlogPost[] = [
       bio: "Works on Manifest V3 browser tooling, tab automation, and wallboard setups.",
       initial: "R",
     },
-    coverImage: "/screenshots/screen-3.png",
+    coverImage: "/screenshots/ext/options-playlists.png",
     coverAlt:
-      "Tab Revolver popup in Microsoft Edge showing fixed and custom interval rotation controls",
+      "Tab Revolver running inside Microsoft Edge showing Current Window tabs and rotation intervals",
     sections: [
       {
         id: "can-edge-rotate-tabs",
@@ -131,6 +141,14 @@ export const BLOG_POSTS: BlogPost[] = [
           "Skip pinned tabs: Open Settings and enable Skip pinned tabs if you keep Outlook, Slack, or an admin console pinned on the left.",
           "Loop continuously or Only once: Use continuous looping for wallboards, or Only once when stepping through a morning review.",
         ],
+        image: {
+          src: "/screenshots/ext/popup-running.png",
+          alt: "Tab Revolver popup running at a 10 second interval with Stop Rotation active",
+          caption: "Tab Revolver popup actively rotating 4 tabs every 10 seconds in Microsoft Edge.",
+          width: 780,
+          height: 1060,
+          compact: true,
+        },
       },
       {
         id: "fullscreen-and-local-files",
@@ -146,6 +164,13 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Long-running analytics tabs often freeze or log out when they sit inactive. In the Tab Revolver popup (or inside Settings under Rotations), toggle Refresh tab on rotation. Right before Edge switches to the next tab, the extension triggers a clean tab reload so your charts and session cookies stay up to date.",
         ],
+        image: {
+          src: "/screenshots/ext/options-settings.png",
+          alt: "Tab Revolver Settings panel showing Skip pinned tabs, Refresh tab on rotation, Rotation mode, and Auto-start rotation",
+          caption: "Rotations and Startup settings inside Tab Revolver options.",
+          width: 1660,
+          height: 1040,
+        },
       },
     ],
     faqs: [
@@ -226,6 +251,14 @@ export const BLOG_POSTS: BlogPost[] = [
           "Yes. Older tab rotators stored a single global interval in browser storage, forcing you to reconfigure everything whenever you switched tasks. In Tab Revolver, you can save your Current Window as a named Playlist with its own URLs and per-tab timings.",
           "For example, keep one playlist for Morning Standup (60s on Jira, 45s on Sales KPIs) and another for On-Call Triage (10s on Uptime, 30s on Error Logs). Pick whichever config you need from the popup dropdown, or pair it with our [Edge installation guide](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge) and [fullscreen TV playbook](/blog/setup-office-tv-dashboard-slideshow-fullscreen).",
         ],
+        image: {
+          src: "/screenshots/ext/popup-custom.png",
+          alt: "Tab Revolver popup Custom interval tab displaying individual second boxes for 5 tabs",
+          caption: "Custom interval view in the Tab Revolver popup showing individual timers per tab.",
+          width: 780,
+          height: 1060,
+          compact: true,
+        },
       },
       {
         id: "how-to-rotate-chrome",
@@ -250,6 +283,14 @@ export const BLOG_POSTS: BlogPost[] = [
               "Your tabs begin cycling automatically. Click Stop Rotation whenever you want to pause.",
           },
         ],
+        image: {
+          src: "/screenshots/ext/popup-fixed.png",
+          alt: "Tab Revolver popup Fixed interval tab set to 30 seconds with Start Rotation button",
+          caption: "Fixed interval presets (5s, 10s, 30s, other) and Start Rotation button.",
+          width: 780,
+          height: 1060,
+          compact: true,
+        },
       },
     ],
     faqs: [
@@ -293,9 +334,9 @@ export const BLOG_POSTS: BlogPost[] = [
       bio: "Designs unattended monitoring displays, reception signage, and NOC TV setups.",
       initial: "D",
     },
-    coverImage: "/screenshots/screen-1.png",
+    coverImage: "/screenshots/ext/options-settings.png",
     coverAlt:
-      "Tab Revolver saved playlists grid for organizing office TV and dashboard carousels",
+      "Tab Revolver Rotations and Startup settings including Auto-start rotation and Loop continuously",
     sections: [
       {
         id: "wallboard-checklist",
@@ -333,6 +374,13 @@ export const BLOG_POSTS: BlogPost[] = [
               "Press F11 (or add --start-fullscreen to your startup shortcut) so the browser opens edge-to-edge without toolbars.",
           },
         ],
+        image: {
+          src: "/screenshots/ext/options-playlists.png",
+          alt: "Tab Revolver options page listing open tabs in Current Window with 10 second intervals",
+          caption: "Managing open tabs and interval type inside Tab Revolver options.",
+          width: 1660,
+          height: 1060,
+        },
       },
       {
         id: "scroll-and-memory-tips",
