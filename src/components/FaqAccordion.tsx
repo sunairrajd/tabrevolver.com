@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { FAQS } from "@/lib/constants";
+import type { FaqItem } from "@/lib/constants";
 
-export function FaqAccordion() {
+export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <div className="divide-y divide-black/8 rounded-2xl border border-black/8 bg-white">
-      {FAQS.map((faq, idx) => {
+      {items.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div key={faq.question} className="px-6 py-5">

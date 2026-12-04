@@ -3,8 +3,6 @@ export const SITE_URL = "https://tabrevolver.com";
 export const CHROME_WEB_STORE_URL =
   "https://chromewebstore.google.com/detail/tab-revolver-%E2%80%93-auto-rotat/ileggkkibledcbjfampjhcghkkinenjd";
 
-export const VARIABL_URL = "https://variabl.co";
-
 export interface FeatureItem {
   id: string;
   title: string;
@@ -22,9 +20,9 @@ export const FEATURES: FeatureItem[] = [
   },
   {
     id: "remote-tvs",
-    title: "Remote Screens & Office TVs",
+    title: "Office TVs & Wallboards",
     description:
-      "Pair with the Variabl app using a 6-digit PIN to display dashboards on Smart TVs and wallboards, and control rotation from anywhere.",
+      "Turn any connected Smart TV, kiosk, or lobby monitor into a self-running dashboard display that cycles tabs hands-free.",
     iconName: "tv",
   },
   {
@@ -150,7 +148,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Can I use Tab Revolver on office TVs and wallboards?",
     answer:
-      "Absolutely. Pair Tab Revolver with the Variabl app (variabl.co) using a 6-digit PIN to push playlists to Smart TVs and unattended wallboards and control rotation remotely.",
+      "Yes. Open your dashboard playlist in Chrome or Edge on any connected TV or wallboard monitor, enable Auto-Start on Boot, and let Tab Revolver cycle through your screens continuously.",
   },
   {
     question: "Can it auto-scroll long pages or auto-refresh stale dashboards?",

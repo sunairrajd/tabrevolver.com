@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { TESTIMONIALS } from "@/lib/constants";
+import type { TestimonialItem } from "@/lib/constants";
 
-export function TestimonialsCarousel() {
+export function TestimonialsCarousel({ items }: { items: TestimonialItem[] }) {
   const [index, setIndex] = useState(0);
-  const current = TESTIMONIALS[index];
+  const current = items[index];
 
-  const prev = () =>
-    setIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
-  const next = () => setIndex((i) => (i + 1) % TESTIMONIALS.length);
+  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length);
+  const next = () => setIndex((i) => (i + 1) % items.length);
 
   return (
     <div className="relative overflow-hidden rounded-[24px] border border-black/8 bg-white p-8 sm:p-12 shadow-[0_4px_24px_rgba(0,0,0,0.03)] text-center">
@@ -55,7 +54,7 @@ export function TestimonialsCarousel() {
         </button>
 
         <div className="flex gap-1.5">
-          {TESTIMONIALS.map((item, i) => (
+          {items.map((item, i) => (
             <button
               key={item.author}
               type="button"

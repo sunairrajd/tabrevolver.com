@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Check,
@@ -17,15 +19,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { ScreenshotsShowcase } from "@/components/ScreenshotsShowcase";
 import { TabRevolverDemo } from "@/components/TabRevolverDemo";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
-import {
-  CHROME_WEB_STORE_URL,
-  FAQS,
-  FEATURES,
-  type FeatureItem,
-  SITE_URL,
-  USE_CASES,
-  VARIABL_URL,
-} from "@/lib/constants";
+import { BLOG_POSTS } from "@/lib/blog";
+import { CHROME_WEB_STORE_URL, type FeatureItem, SITE_URL } from "@/lib/constants";
+import { DICTIONARIES, LOCALE_LABELS, LOCALES, type Locale } from "@/lib/i18n";
 
 function FeatureIcon({ name }: { name: FeatureItem["iconName"] }) {
   const cls = "h-5 w-5 text-[#1A1A1A]";
@@ -45,12 +41,17 @@ function FeatureIcon({ name }: { name: FeatureItem["iconName"] }) {
   }
 }
 
-export default function HomePage() {
+export function HomePageView({ locale }: { locale: Locale }) {
+  const dict = DICTIONARIES[locale];
+  const pageUrl =
+    locale === "en" ? SITE_URL : `${SITE_URL}${LOCALE_LABELS[locale].path}`;
+
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Tab Revolver – Auto rotate tabs for slideshow browsing",
-    url: SITE_URL,
+    name: dict.seo.title,
+    url: pageUrl,
+    inLanguage: locale,
     downloadUrl: CHROME_WEB_STORE_URL,
     operatingSystem: "Google Chrome, Microsoft Edge, Brave, Chromium",
     applicationCategory: "BrowserExtension",
@@ -66,14 +67,14 @@ export default function HomePage() {
       bestRating: "5",
       worstRating: "1",
     },
-    description:
-      "Automatically rotate through open tabs and turn your browser into a hands-free dashboard display with custom intervals, auto-reload, and auto-scroll.",
+    description: dict.seo.description,
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map((item) => ({
+    inLanguage: locale,
+    mainEntity: dict.faq.items.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
@@ -87,11 +88,12 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Tab Revolver",
-    url: SITE_URL,
+    url: pageUrl,
+    inLanguage: locale,
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1A1A1A]">
+    <div lang={locale} className="min-h-screen flex flex-col bg-white text-[#1A1A1A]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
@@ -108,52 +110,74 @@ export default function HomePage() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-black/6 bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a
-            href="#"
-            className="flex items-center gap-2.5 font-semibold tracking-tight text-[#1A1A1A]"
+          <Link
+            href={LOCALE_LABELS[locale].path}
+            className="flex items-center gap-2.5 font-semibold tracking-tight text-[#1A1A1A] group"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#C3E046] text-black shadow-xs">
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <Image
+              src="/logo.svg"
+              alt="Tab Revolver logo"
+              width={26}
+              height={26}
+              className="h-6 w-6 transition-transform duration-500 group-hover:rotate-180"
+            />
             <span className="text-base">Tab Revolver</span>
-          </a>
+          </Link>
 
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600"
           >
-            <a
-              href="#features"
-              className="transition-colors hover:text-[#1A1A1A]"
-            >
-              Features
+            <a href="#features" className="transition-colors hover:text-[#1A1A1A]">
+              {dict.nav.features}
             </a>
-            <a
-              href="#how-it-works"
-              className="transition-colors hover:text-[#1A1A1A]"
-            >
-              How it works
+            <a href="#how-it-works" className="transition-colors hover:text-[#1A1A1A]">
+              {dict.nav.howItWorks}
             </a>
-            <a
-              href="#use-cases"
-              className="transition-colors hover:text-[#1A1A1A]"
-            >
-              Use Cases
+            <a href="#use-cases" className="transition-colors hover:text-[#1A1A1A]">
+              {dict.nav.useCases}
             </a>
             <a href="#faq" className="transition-colors hover:text-[#1A1A1A]">
-              FAQ
+              {dict.nav.faq}
             </a>
+            <Link href="/blog" className="transition-colors hover:text-[#1A1A1A]">
+              {dict.nav.blog}
+            </Link>
           </nav>
 
           <div className="flex items-center gap-3">
+            {/* Language Switcher */}
+            <nav
+              aria-label="Language switcher"
+              className="hidden sm:flex items-center rounded-full border border-black/10 bg-neutral-50 p-0.5 text-xs font-medium"
+            >
+              {LOCALES.map((loc) => {
+                const active = loc === locale;
+                return (
+                  <Link
+                    key={loc}
+                    href={LOCALE_LABELS[loc].path}
+                    hrefLang={loc}
+                    className={`rounded-full px-2.5 py-1 transition-colors ${
+                      active
+                        ? "bg-[#1A1A1A] text-white"
+                        : "text-neutral-600 hover:text-[#1A1A1A]"
+                    }`}
+                  >
+                    {LOCALE_LABELS[loc].short}
+                  </Link>
+                );
+              })}
+            </nav>
+
             <a
               href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-neutral-800"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
             >
-              <Globe className="h-4 w-4 text-[#C3E046]" aria-hidden="true" />
-              <span>Add to Chrome</span>
+              <Globe className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+              <span>{dict.nav.cta}</span>
             </a>
           </div>
         </div>
@@ -164,27 +188,20 @@ export default function HomePage() {
         <section className="relative overflow-hidden px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(195,224,70,0.22),transparent_65%)]"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(195,224,70,0.16),transparent_65%)]"
           />
           <div className="mx-auto max-w-5xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs">
               <span className="h-2 w-2 rounded-full bg-[#84CC16]" />
-              <span>Chrome &amp; Microsoft Edge Extension</span>
-              <span className="text-neutral-300">•</span>
-              <span className="font-semibold text-[#1A1A1A]">Manifest V3</span>
+              <span>{dict.hero.badge}</span>
             </div>
 
             <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-[#1A1A1A] sm:text-6xl sm:leading-[1.08]">
-              Revolve tabs &amp; dashboards{" "}
-              <span className="inline-block rounded-xl bg-[#C3E046]/55 px-2.5 py-0.5">
-                on autopilot.
-              </span>
+              {dict.hero.h1}
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-              Automatically rotate through open browser tabs at custom speeds,
-              auto-reload stale dashboards, and turn any monitor or office TV
-              into a hands-free slideshow.
+              {dict.hero.subtitle}
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -192,10 +209,10 @@ export default function HomePage() {
                 href={CHROME_WEB_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#C3E046] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#111111] shadow-sm transition-all hover:bg-[#b5d434]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#1A1A1A] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-neutral-800"
               >
                 <Globe className="h-5 w-5" aria-hidden="true" />
-                <span>Install Free on Chrome &amp; Edge</span>
+                <span>{dict.hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -203,7 +220,7 @@ export default function HomePage() {
                 href="#how-it-works"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-black/12 bg-white px-6 py-3.5 text-sm sm:text-base font-medium text-[#1A1A1A] transition-colors hover:bg-neutral-50"
               >
-                <span>See how it works</span>
+                <span>{dict.hero.secondaryCta}</span>
               </a>
             </div>
 
@@ -214,24 +231,47 @@ export default function HomePage() {
                   className="h-4 w-4 fill-amber-400 text-amber-400"
                   aria-hidden="true"
                 />
-                <strong className="text-[#1A1A1A]">4.5★</strong> on Chrome Web
-                Store
+                <strong className="text-[#1A1A1A]">4.5★</strong>{" "}
+                {dict.hero.ratingText}
               </span>
               <span className="text-neutral-300" aria-hidden="true">
                 •
               </span>
               <span>
-                <strong className="text-[#1A1A1A]">9,000+</strong> active users
+                <strong className="text-[#1A1A1A]">9,000+</strong>{" "}
+                {dict.hero.usersText}
               </span>
               <span className="text-neutral-300" aria-hidden="true">
                 •
               </span>
-              <span>Works on Chrome, Edge &amp; Brave</span>
+              <span>{dict.hero.browsersText}</span>
             </div>
 
             {/* Interactive Live Demo */}
             <div className="mt-14">
-              <TabRevolverDemo />
+              <TabRevolverDemo
+                labels={{
+                  activeLabelPrefix:
+                    locale === "en"
+                      ? "Active Tab"
+                      : locale === "ja"
+                        ? "表示タブ"
+                        : locale === "es"
+                          ? "Pestaña"
+                          : "Aba",
+                  paused: dict.demo.paused,
+                  streamTitle: dict.demo.streamTitle,
+                  streamSubtitle: dict.demo.streamSubtitle,
+                  rotatingSuffix:
+                    locale === "en"
+                      ? "click any tab above to preview."
+                      : locale === "ja"
+                        ? "上のタブをクリックしてプレビューできます。"
+                        : locale === "es"
+                          ? "haz clic en cualquier pestaña para probar."
+                          : "clique em qualquer aba acima para testar.",
+                }}
+              />
             </div>
           </div>
         </section>
@@ -241,14 +281,13 @@ export default function HomePage() {
           <div className="mx-auto max-w-5xl">
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Why Choose Tab Revolver
+                {dict.comparison.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
-                Stop clicking around between dashboards
+                {dict.comparison.title}
               </h2>
               <p className="mt-4 text-sm sm:text-base text-neutral-600">
-                Switching tabs manually breaks deep focus and fails on shared
-                monitors. Let Tab Revolver cycle your screens automatically.
+                {dict.comparison.subtitle}
               </p>
             </div>
 
@@ -258,99 +297,72 @@ export default function HomePage() {
                   <X className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-semibold text-[#1A1A1A]">
-                  Manual Tab Switching
+                  {dict.comparison.manualTitle}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-                  Clicking tabs throughout the day drains focus, causes missed
-                  alerts, and does not work on unattended TVs or kiosks.
+                  {dict.comparison.manualDesc}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-neutral-600">
-                  <li className="flex items-start gap-2.5">
-                    <X
-                      className="mt-0.5 h-4 w-4 shrink-0 text-red-400"
-                      aria-hidden="true"
-                    />
-                    <span>Repetitive manual clicking to check metrics</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <X
-                      className="mt-0.5 h-4 w-4 shrink-0 text-red-400"
-                      aria-hidden="true"
-                    />
-                    <span>Stale dashboards with expired session cookies</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <X
-                      className="mt-0.5 h-4 w-4 shrink-0 text-red-400"
-                      aria-hidden="true"
-                    />
-                    <span>Cannot power unattended office wallboards</span>
-                  </li>
+                  {dict.comparison.manualBullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <X
+                        className="mt-0.5 h-4 w-4 shrink-0 text-red-400"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               <div className="rounded-3xl border-2 border-[#1A1A1A] bg-white p-8 shadow-[0_12px_36px_rgba(0,0,0,0.05)]">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#C3E046] text-black">
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A1A1A] text-white">
                   <Check className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-semibold text-[#1A1A1A]">
-                  Tab Revolver Automation
+                  {dict.comparison.autoTitle}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                  Configure per-tab durations once and let Tab Revolver rotate
-                  your browser hands-free for monitoring, analytics, and TVs.
+                  {dict.comparison.autoDesc}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-neutral-800 font-medium">
-                  <li className="flex items-start gap-2.5">
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
-                    <span>Custom duration per individual tab</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
-                    <span>Auto-reload on rotation so data stays fresh</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
-                    <span>Auto-scroll long pages &amp; auto-start on boot</span>
-                  </li>
+                  {dict.comparison.autoBullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
           </div>
         </section>
 
-            {/* Features Grid */}
+        {/* Features Grid */}
         <section id="features" className="border-t border-black/6 px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Features
+                {dict.features.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
-                Everything you need for hands-free tab rotation
+                {dict.features.title}
               </h2>
               <p className="mt-4 text-sm sm:text-base text-neutral-600">
-                Built on modern Manifest V3 APIs for ultra-low memory usage and
-                complete control over how your tabs revolve.
+                {dict.features.subtitle}
               </p>
             </div>
 
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map((feature) => (
+              {dict.features.items.map((feature) => (
                 <article
                   key={feature.id}
                   className="rounded-2xl border border-black/8 bg-white p-7 transition-all hover:border-black/20 hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#C3E046]/45">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100">
                     <FeatureIcon name={feature.iconName} />
                   </div>
                   <h3 className="text-base font-semibold text-[#1A1A1A]">
@@ -370,17 +382,19 @@ export default function HomePage() {
           <div className="mx-auto max-w-5xl">
             <div className="mx-auto mb-10 max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Inside the Extension
+                {dict.screenshots.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
-                Designed for speed &amp; clarity
+                {dict.screenshots.title}
               </h2>
               <p className="mt-4 text-sm sm:text-base text-neutral-600">
-                Explore the extension popup, per-tab interval editor, saved
-                playlists, and multi-device sync.
+                {dict.screenshots.subtitle}
               </p>
             </div>
-            <ScreenshotsShowcase />
+            <ScreenshotsShowcase
+              tabs={dict.screenshots.tabs}
+              badge={dict.screenshots.badge}
+            />
           </div>
         </section>
 
@@ -392,36 +406,20 @@ export default function HomePage() {
           <div className="mx-auto max-w-5xl">
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Setup in Under 60 Seconds
+                {dict.howItWorks.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
-                How to revolve tabs in Chrome &amp; Edge
+                {dict.howItWorks.title}
               </h2>
             </div>
 
             <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {[
-                {
-                  step: "1",
-                  title: "Install in One Click",
-                  desc: "Add Tab Revolver from the Chrome Web Store in seconds. Works natively on Chrome, Edge, and Brave.",
-                },
-                {
-                  step: "2",
-                  title: "Pick Tabs & Intervals",
-                  desc: "Open your dashboards or URLs and set how many seconds each tab should stay on screen.",
-                },
-                {
-                  step: "3",
-                  title: "Revolve on Autopilot",
-                  desc: "Click Start to turn your browser or office TV into a continuous, self-refreshing slideshow.",
-                },
-              ].map((item) => (
+              {dict.howItWorks.steps.map((item) => (
                 <div
                   key={item.step}
                   className="rounded-2xl border border-black/8 bg-white p-7"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1A1A1A] font-mono text-sm font-bold text-[#C3E046]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1A1A1A] font-mono text-sm font-bold text-white">
                     {item.step}
                   </span>
                   <h3 className="mt-4 text-lg font-semibold text-[#1A1A1A]">
@@ -437,19 +435,22 @@ export default function HomePage() {
         </section>
 
         {/* Use Cases */}
-        <section id="use-cases" className="border-t border-black/6 px-6 py-20 sm:py-24">
+        <section
+          id="use-cases"
+          className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24"
+        >
           <div className="mx-auto max-w-5xl">
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Everyday Workflows
+                {dict.useCases.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
-                Built for teams, ops &amp; wallboards
+                {dict.useCases.title}
               </h2>
             </div>
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2">
-              {USE_CASES.map((uc) => (
+              {dict.useCases.items.map((uc) => (
                 <div
                   key={uc.title}
                   className="rounded-2xl border border-black/8 bg-white p-7 transition-all hover:border-black/20"
@@ -468,66 +469,112 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials */}
-        <section className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24">
+        <section className="border-t border-black/6 bg-white px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-4xl">
             <div className="mb-10 text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Trusted by 9,000+ Users
+                {dict.testimonials.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A]">
-                What people say about Tab Revolver
+                {dict.testimonials.title}
               </h2>
             </div>
-            <TestimonialsCarousel />
+            <TestimonialsCarousel items={dict.testimonials.items} />
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-black/6 px-6 py-20 sm:py-24">
+        <section
+          id="faq"
+          className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24"
+        >
           <div className="mx-auto max-w-3xl">
             <div className="mb-10 text-center">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                FAQ
+                {dict.faq.eyebrow}
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A]">
-                Frequently asked questions
+                {dict.faq.title}
               </h2>
             </div>
-            <FaqAccordion />
+            <FaqAccordion items={dict.faq.items} />
+          </div>
+        </section>
+
+        {/* Guides & Playbooks Interlinking */}
+        <section className="border-t border-black/6 bg-white px-6 py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end mb-10">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                  {dict.nav.blog}
+                </span>
+                <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1A1A]">
+                  Tab rotation guides &amp; playbooks
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A1A1A] hover:underline"
+              >
+                <span>View all guides</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {BLOG_POSTS.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-black/8 bg-[#FAFAFA] p-6 transition-all hover:border-black/20 hover:bg-white"
+                >
+                  <div>
+                    <span className="text-xs font-medium text-neutral-500">
+                      {post.category} • {post.readTime}
+                    </span>
+                    <h3 className="mt-2 text-base font-semibold leading-snug text-[#1A1A1A] group-hover:text-neutral-700">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600 line-clamp-3">
+                      {post.description}
+                    </p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A1A1A]">
+                    <span>Read guide</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Final CTA */}
         <section className="border-t border-black/6 bg-[#1A1A1A] px-6 py-20 text-white">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#C3E046]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-neutral-200">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Free on Chrome Web Store</span>
+              <span>{dict.finalCta.badge}</span>
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready to put your tabs on autopilot?
+              {dict.finalCta.title}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-neutral-300">
-              Join 9,000+ professionals using Tab Revolver to monitor
-              dashboards, rotate analytics, and power office TVs.
+              {dict.finalCta.subtitle}
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex items-center justify-center">
               <a
                 href={CHROME_WEB_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#C3E046] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#111111] transition-colors hover:bg-[#b5d434]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-[#1A1A1A] transition-colors hover:bg-neutral-100"
               >
                 <MousePointerClick className="h-4 w-4" aria-hidden="true" />
-                <span>Add Tab Revolver to Chrome</span>
-              </a>
-              <a
-                href={VARIABL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                <span>Explore Variabl TV App</span>
+                <span>{dict.finalCta.button}</span>
               </a>
             </div>
           </div>
@@ -538,34 +585,49 @@ export default function HomePage() {
       <footer className="border-t border-black/8 bg-white px-6 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-xs text-neutral-500 sm:flex-row">
           <div className="flex items-center gap-2 font-medium text-neutral-700">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#C3E046] text-black">
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+            <Image
+              src="/logo.svg"
+              alt="Tab Revolver logo"
+              width={20}
+              height={20}
+              className="h-5 w-5"
+            />
             <span>Tab Revolver</span>
             <span className="text-neutral-300">•</span>
             <span>tabrevolver.com</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6">
-            <a href="#features" className="hover:text-[#1A1A1A]">
-              Features
-            </a>
-            <a href="#how-it-works" className="hover:text-[#1A1A1A]">
-              How it works
-            </a>
-            <a href="#use-cases" className="hover:text-[#1A1A1A]">
-              Use Cases
-            </a>
-            <a href="#faq" className="hover:text-[#1A1A1A]">
-              FAQ
-            </a>
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            {LOCALES.map((loc) => (
+              <Link
+                key={loc}
+                href={LOCALE_LABELS[loc].path}
+                hrefLang={loc}
+                className={
+                  loc === locale
+                    ? "font-semibold text-[#1A1A1A]"
+                    : "hover:text-[#1A1A1A]"
+                }
+              >
+                {LOCALE_LABELS[loc].native}
+              </Link>
+            ))}
+            <span className="text-neutral-300" aria-hidden="true">
+              |
+            </span>
+            <Link href="/blog" className="hover:text-[#1A1A1A]">
+              {dict.nav.blog}
+            </Link>
+            <span className="text-neutral-300" aria-hidden="true">
+              |
+            </span>
             <a
               href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-[#1A1A1A] hover:underline"
             >
-              Chrome Web Store
+              {dict.footer.storeLink}
             </a>
           </div>
         </div>

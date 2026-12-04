@@ -67,7 +67,17 @@ const DEMO_TABS: DemoTab[] = [
   },
 ];
 
-export function TabRevolverDemo() {
+interface TabRevolverDemoProps {
+  labels: {
+    activeLabelPrefix: string;
+    paused: string;
+    streamTitle: string;
+    streamSubtitle: string;
+    rotatingSuffix: string;
+  };
+}
+
+export function TabRevolverDemo({ labels }: TabRevolverDemoProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -171,7 +181,7 @@ export function TabRevolverDemo() {
               }`}
             />
             <span className="font-mono text-[11px] font-semibold text-neutral-800">
-              {isPlaying ? `${secondsLeft}s` : "Paused"}
+              {isPlaying ? `${secondsLeft}s` : labels.paused}
             </span>
             <button
               type="button"
@@ -211,8 +221,8 @@ export function TabRevolverDemo() {
         {/* Simulated Dashboard Viewport */}
         <div className="grid gap-6 bg-white p-6 sm:p-8 md:grid-cols-12 items-center">
           <div className="md:col-span-5 space-y-3 text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C3E046]/35 px-3 py-1 text-xs font-semibold text-[#1A1A1A]">
-              Active Tab {activeIndex + 1} of {DEMO_TABS.length}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-[#1A1A1A]">
+              {labels.activeLabelPrefix} {activeIndex + 1} / {DEMO_TABS.length}
             </span>
             <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1A1A1A]">
               {currentTab.title}
@@ -229,11 +239,10 @@ export function TabRevolverDemo() {
               </span>
             </div>
             <p className="text-xs text-neutral-500 pt-1">
-              Rotating automatically every{" "}
               <strong className="text-neutral-800">
-                {currentTab.intervalSec} seconds
+                {currentTab.intervalSec}s
               </strong>{" "}
-              — click any tab above to preview.
+              — {labels.rotatingSuffix}
             </p>
           </div>
 
@@ -241,9 +250,9 @@ export function TabRevolverDemo() {
           <div className="md:col-span-7 rounded-2xl border border-black/6 bg-[#FAFAFA] p-5">
             <div className="mb-3 flex items-center justify-between text-xs text-neutral-500">
               <span className="font-medium text-neutral-700">
-                Live Telemetry Stream
+                {labels.streamTitle}
               </span>
-              <span className="font-mono">Last 12 intervals</span>
+              <span className="font-mono">{labels.streamSubtitle}</span>
             </div>
             <div className="flex h-32 items-end gap-2">
               {currentTab.bars.map((height, i) => (
