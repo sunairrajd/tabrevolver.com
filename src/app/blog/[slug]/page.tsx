@@ -468,6 +468,43 @@ export default async function BlogPostPage({
                       </ol>
                     )}
 
+                    {section.table && (
+                      <div className="overflow-x-auto rounded-2xl border border-black/10">
+                        <table className="w-full border-collapse text-left text-sm">
+                          <thead className="bg-[#FAFAFA] text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                            <tr>
+                              {section.table.headers.map((header) => (
+                                <th
+                                  key={header}
+                                  className="border-b border-black/8 px-4 py-3"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-black/6 bg-white text-neutral-700">
+                            {section.table.rows.map((row, rIdx) => (
+                              <tr key={rIdx}>
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`px-4 py-3 align-top ${
+                                      cIdx === 0
+                                        ? "font-medium text-[#1A1A1A]"
+                                        : ""
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
                     {section.callout && (
                       <div className="rounded-2xl border border-black/10 bg-[#FAFAFA] p-5">
                         <p className="text-sm font-semibold text-[#1A1A1A]">

@@ -12,6 +12,11 @@ export interface BlogSectionImage {
   compact?: boolean;
 }
 
+export interface BlogTable {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface BlogSection {
   id: string;
   heading: string;
@@ -19,6 +24,7 @@ export interface BlogSection {
   paragraphs: string[];
   bullets?: string[];
   steps?: BlogStep[];
+  table?: BlogTable;
   image?: BlogSectionImage;
   callout?: {
     title: string;
@@ -77,7 +83,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     publishedAt: "2026-12-01",
     updatedAt: "2026-12-04",
-    readTime: "5 min read",
+    readTime: "7 min read",
     author: {
       name: "Rohan Deshmukh",
       role: "Browser Extensions Engineer",
@@ -92,59 +98,60 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "can-edge-rotate-tabs",
         heading: "Does Microsoft Edge run Chrome tab rotator add-ins?",
         paragraphs: [
-          "Yes. Because Microsoft Edge runs on Chromium, it installs and runs Manifest V3 extensions from the Chrome Web Store directly, including [Tab Revolver](/). You do not need Google Chrome installed on the machine.",
-          "If you are setting up a wall monitor, a kiosk, or a second screen for Grafana, Power BI, or UptimeRobot, the extension works right out of the box in Edge with zero extra software.",
+          "Yes. Microsoft Edge runs on the same Chromium engine as Google Chrome, which means Manifest V3 extensions published on the Chrome Web Store install and run in Edge without any wrapper or compatibility tool. You do not need Google Chrome installed on the computer at all.",
+          "People often look for a separate Microsoft Edge Add-ons download for [Tab Revolver](/), or wonder if an Edge add-in behaves differently from the Chrome version. Underneath, Edge uses the exact same `chrome.tabs`, `chrome.alarms`, and `chrome.storage` APIs. Once installed, the popup, keyboard shortcut, and settings behave the same way on Windows, macOS, and Linux.",
         ],
         callout: {
-          title: "One banner to watch for in Edge",
-          body: "When you visit the Chrome Web Store in Microsoft Edge for the first time, Edge shows a bar at the top asking to Allow extensions from other stores. Click Allow once, then click Add extension.",
+          title: "One Edge banner to click past the first time",
+          body: "The first time you open a Chrome Web Store page inside Microsoft Edge, Edge shows a light bar across the top asking to Allow extensions from other stores. Click Allow once, then the Get / Add extension button turns blue.",
         },
       },
       {
         id: "how-to-install-edge",
         heading: "How to install the Tab Revolver add-in in Microsoft Edge",
         paragraphs: [
-          "You can install Tab Revolver in under a minute from the store, or load it manually on locked-down office machines:",
+          "On a standard workstation or office display PC, installation takes less than a minute. If your company blocks public extension stores on a kiosk machine, you can also load the unpacked extension folder directly in Edge Developer mode.",
         ],
         steps: [
           {
-            title: "Open the Tab Revolver store page in Edge",
+            title: "Open the extension page in Microsoft Edge",
             detail:
-              "Go to the Chrome Web Store listing linked from the [Tab Revolver homepage](/) using Microsoft Edge.",
+              "Visit the Chrome Web Store link from the [Tab Revolver homepage](/) inside Microsoft Edge.",
           },
           {
-            title: "Approve store extensions and click Get",
+            title: "Allow extensions from other stores and install",
             detail:
-              "Click Allow extensions from other stores if prompted, then confirm Add extension. Edge installs the Manifest V3 service worker automatically.",
+              "Click Allow on the top Edge permission bar if it appears, then click Add extension. Edge downloads the Manifest V3 package and registers its background service worker.",
           },
           {
-            title: "Pin the icon to your Edge toolbar",
+            title: "Pin the icon to the Edge toolbar",
             detail:
-              "Click the Extensions puzzle icon next to the address bar and click the eye icon beside Tab Revolver so the popup stays visible.",
+              "Click the puzzle-piece Extensions button next to the address bar and click the eye icon beside Tab Revolver. Keeping it pinned lets you glance at open tabs and toggle rotation quickly.",
           },
           {
-            title: "Optional: Load unpacked on offline kiosks",
+            title: "Alternative for locked-down kiosks: Load unpacked",
             detail:
-              "If your IT policy blocks web store downloads, open edge://extensions/, turn on Developer mode in the left sidebar, click Load unpacked, and select the extension folder.",
+              "Open edge://extensions/, flip on Developer mode in the left sidebar, click Load unpacked, and pick the extension folder. This works offline without store access.",
           },
         ],
       },
       {
         id: "configure-intervals",
-        heading: "Using Fixed vs. Custom intervals, shortcuts, and pinned tabs",
+        heading: "Setting Fixed vs. Custom intervals, shortcuts, and pinned tabs",
         paragraphs: [
-          "Click the toolbar icon to open the popup, or press Alt+Shift+T anywhere in Edge to start or stop rotation without touching the mouse. Inside the popup you have quick presets for 05s, 10s, and 30s, plus an Other field that accepts any duration from 1 to 3,600 seconds.",
-          "If all your tabs need different reading times, switch from Fixed interval to Custom interval. You can also check our guide on [saving two or more separate tab configs](/blog/do-you-need-an-extension-to-rotate-tabs-in-chrome-and-edge) if you switch between different sets of dashboards during the week.",
+          "Click the pinned Tab Revolver icon to open the popup, or press `Alt+Shift+T` on your keyboard to start and stop rotation immediately. At the top of the popup, the playlist selector defaults to Current Window and shows how many tabs are open in that specific Edge window.",
+          "Below the selector, you get two timing tabs: Fixed interval and Custom interval. Fixed interval gives you one-click presets for 5s, 10s, and 30s, plus an Other input that takes any integer from 1 to 3,600 seconds (up to one hour per tab). Custom interval lets each open tab hold its own timer, which helps when one tab is a dense Power BI chart and the next is a simple server status badge. Read our guide on [saving multiple configs as playlists](/blog/do-you-need-an-extension-to-rotate-tabs-in-chrome-and-edge) if you switch between different tab sets during the week.",
         ],
         bullets: [
-          "Per-window isolation: Tab Revolver tracks rotation separately for each Edge window. You can rotate dashboards on your external monitor while keeping your main browser window still.",
-          "Skip pinned tabs: Open Settings and enable Skip pinned tabs if you keep Outlook, Slack, or an admin console pinned on the left.",
-          "Loop continuously or Only once: Use continuous looping for wallboards, or Only once when stepping through a morning review.",
+          "Per-window tracking: Rotation state is stored per browser window. You can start a 10-second loop on an external monitor window while your primary Edge window stays completely still.",
+          "Skip pinned tabs: Turn on Skip pinned tabs in Settings if you keep Outlook, Teams, or an admin login pinned to the far left of the tab strip.",
+          "Loop continuously or Only once: Use Loop continuously for unattended wallboards, or switch Rotation mode to Only once when stepping through a morning standup deck.",
         ],
         image: {
           src: "/screenshots/ext/popup-running.png",
           alt: "Tab Revolver popup running at a 10 second interval with Stop Rotation active",
-          caption: "Tab Revolver popup actively rotating 4 tabs every 10 seconds in Microsoft Edge.",
+          caption:
+            "Tab Revolver popup actively rotating 4 tabs every 10 seconds in Microsoft Edge.",
           width: 780,
           height: 1060,
           compact: true,
@@ -154,15 +161,16 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "fullscreen-and-local-files",
         heading: "Running Edge in fullscreen and rotating local HTML files",
         paragraphs: [
-          "Once your tabs are rotating, press F11 in Microsoft Edge to hide the address bar and tab strip. Rotation continues in the background while your dashboards fill the screen.",
-          "If your monitor needs to cycle through local HTML files (file:/// paths) alongside web URLs, open edge://extensions/, click Details on Tab Revolver, and turn on Allow access to file URLs. Without that permission toggle, Chromium blocks extensions from switching to or scrolling local files. For full unattended TV setups, read our [office TV dashboard slideshow guide](/blog/setup-office-tv-dashboard-slideshow-fullscreen).",
+          "For a clean monitor or TV display, open your tabs in one Edge window, start rotation, and press `F11` (or `Control+Command+F` on macOS) to enter fullscreen mode. Hiding the address bar and tab strip does not pause the service worker, so tabs keep cycling on schedule.",
+          "Teams sometimes build internal status boards as static local files (`file:///C:/dashboards/status.html`) instead of hosting them on a web server. By default, Chromium blocks every browser extension from interacting with `file://` URLs. To include local files in rotation, open `edge://extensions/`, click Details under Tab Revolver, and toggle on Allow access to file URLs. For complete wallboard setups, see our [office TV dashboard slideshow guide](/blog/setup-office-tv-dashboard-slideshow-fullscreen).",
         ],
       },
       {
         id: "keep-dashboards-fresh",
         heading: "Keeping live charts and sessions from going stale",
         paragraphs: [
-          "Long-running analytics tabs often freeze or log out when they sit inactive. In the Tab Revolver popup (or inside Settings under Rotations), toggle Refresh tab on rotation. Right before Edge switches to the next tab, the extension triggers a clean tab reload so your charts and session cookies stay up to date.",
+          "Web apps like Grafana, Datadog, and Google Analytics often throttle background JavaScript timers or log out an idle session after an hour. Inside Tab Revolver Settings under Rotations, turning on Refresh tab on rotation tells the extension to trigger a clean tab reload right as that tab rotates into view.",
+          "One practical detail from how Chromium behaves: if Microsoft Edge's Sleeping Tabs feature has put a background tab to sleep to save RAM, the tab becomes discarded. When Tab Revolver lands on a sleeping or reloading tab, it waits for the tab to finish loading before attempting any scroll adjustments, so you do not end up staring at a half-rendered blank page. Still, for dedicated display PCs, turning off Edge's Sleeping Tabs (under `edge://settings/system`) prevents extra reload flicker between switches.",
         ],
         image: {
           src: "/screenshots/ext/options-settings.png",
@@ -172,8 +180,34 @@ export const BLOG_POSTS: BlogPost[] = [
           height: 1040,
         },
       },
+      {
+        id: "permissions-and-troubleshooting",
+        heading: "Permissions explained and common Edge troubleshooting",
+        paragraphs: [
+          "Before rolling out an add-in on company computers, IT admins usually check `manifest.json` to see what permissions the extension asks for. Tab Revolver requests five standard Manifest V3 permissions, each tied to one specific behavior:",
+        ],
+        table: {
+          headers: ["Permission", "Why Tab Revolver needs it", "What happens without it"],
+          rows: [
+            ["tabs", "Reads open tabs in the active window and switches focus on timer", "Cannot cycle between tabs"],
+            ["alarms", "Schedules reliable wake-ups for intervals of 30 seconds or longer", "Service worker sleeps and stops rotating"],
+            ["storage", "Saves your interval, skip-pinned, and startup preferences", "Settings reset every browser restart"],
+            ["activeTab / scripting", "Applies saved per-tab scroll positions when a tab opens", "Tall pages stay stuck at the top header"],
+          ],
+        },
+        bullets: [
+          "Nothing happens when clicking Start Rotation: Make sure the active Edge window has at least two rotatable tabs (remember that pinned tabs are excluded if Skip pinned tabs is checked).",
+          "Internal Edge pages do not open in playlists: Chromium prevents extensions from opening `edge://` or `chrome://` URLs programmatically, so stick to `https://`, `http://`, or allowed `file:///` pages.",
+          "Want to check every feature side by side? Visit the [main features overview](/#features) or browse all [tab rotation guides](/blog).",
+        ],
+      },
     ],
     faqs: [
+      {
+        question: "Can a plugin for Edge rotate between tabs every 10 seconds?",
+        answer:
+          "Yes. In Tab Revolver, click the 10s preset button in the popup (or enter any custom number between 1 and 3,600 seconds) and click Start Rotation. The extension switches tabs every 10 seconds until you click Stop Rotation or press Alt+Shift+T.",
+      },
       {
         question: "Does Tab Revolver work in Microsoft Edge on both Windows and Mac?",
         answer:
@@ -212,7 +246,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-04",
-    readTime: "4 min read",
+    readTime: "6 min read",
     author: {
       name: "Hannah Lindqvist",
       role: "Workspace Systems Writer",
@@ -227,34 +261,51 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "native-browser-support",
         heading: "Can Chrome or Edge auto-rotate tabs natively?",
         paragraphs: [
-          "No. Neither Google Chrome nor Microsoft Edge has a built-in setting, experimental flag, or kiosk flag that cycles through open tabs on a timer.",
-          "Both browsers include keyboard shortcuts like Ctrl+Tab to jump tabs manually, and Chrome has Memory Saver to sleep inactive tabs, which is the opposite of what you want on a live monitor. To rotate tabs hands-free, you need a dedicated extension like [Tab Revolver](/).",
+          "No. Neither Google Chrome nor Microsoft Edge has a built-in setting, kiosk flag, or `chrome://flags` experiment that cycles through open tabs on a timer. If you search browser settings for tab rotation, the closest things you will find are manual shortcuts (`Ctrl+Tab`) and Memory Saver / Sleeping Tabs, which actually put background tabs to sleep rather than bringing them forward.",
+          "That is why teams running monitoring screens end up either writing fragile OS macros or installing a dedicated browser extension like [Tab Revolver](/). Built-in kiosk flags (`--kiosk`) only lock a single page fullscreen; they do not rotate across multiple tabs.",
         ],
       },
       {
-        id: "why-extensions-win",
-        heading: "Why a Manifest V3 extension beats bookmarklets and key macros",
+        id: "compare-methods",
+        heading: "Comparing native shortcuts, OS key macros, and Manifest V3 extensions",
         paragraphs: [
-          "People often try two workarounds before installing an extension: pasting a JavaScript timer into DevTools, or running an AutoHotkey / OS script that presses Ctrl+Tab every 30 seconds. Both fail quickly. Page scripts die the moment a dashboard refreshes or redirects, and OS key macros hijack whatever window you happen to be typing in.",
-          "Under the hood, [Tab Revolver](/#features) uses a hybrid Manifest V3 scheduler: crisp sub-30-second timers in the service worker paired with chrome.alarms for longer intervals and a 1-minute fallback alarm. That keeps rotation steady even when the browser puts background workers to sleep, without injecting scripts into your pages.",
+          "Before installing an extension, developers often test quick hacks like pasting a `setInterval` snippet into DevTools or running an AutoHotkey / AppleScript loop that sends `Ctrl+Tab` every 30 seconds. Those workarounds tend to break as soon as the monitor runs unattended for a few hours:",
+        ],
+        table: {
+          headers: ["Approach", "Requires focus?", "Survives page reload?", "Supports per-tab speeds?"],
+          rows: [
+            ["Manual Ctrl+Tab", "Yes (human needed)", "Yes", "No"],
+            ["OS macro / AutoHotkey", "Yes (breaks if another app opens)", "Yes", "No (fixed loop only)"],
+            ["DevTools JS snippet", "No", "No (dies on refresh or redirect)", "No"],
+            ["Tab Revolver (Manifest V3)", "No (scoped per window)", "Yes", "Yes (Fixed or Custom)"],
+          ],
+        },
+      },
+      {
+        id: "why-extensions-win",
+        heading: "How a Manifest V3 tab rotator avoids sleeping in Chrome",
+        paragraphs: [
+          "One real engineering problem with Manifest V3 extensions in Chrome and Edge is that background service workers shut down after roughly 30 seconds of inactivity. Older Manifest V2 extensions relied on persistent background pages with a single `setInterval`, which broke when Google migrated the store to Manifest V3.",
+          "Inside [Tab Revolver](/#features), rotation uses a hybrid scheduler. For short intervals under 30 seconds (such as 5s, 10s, or 15s), the service worker runs crisp `setTimeout` ticks so transitions land on the exact second. For intervals of 30 seconds or longer, it schedules a one-shot `chrome.alarms` wake-up alongside a 1-minute fallback alarm. Even if Chrome suspends the worker between long 2-minute analytics tabs, the alarm wakes the worker cleanly right on time.",
         ],
         bullets: [
-          "Works on strict enterprise dashboards (Grafana, Datadog, Stripe, AWS) that block inline scripts.",
-          "Stays scoped to the specific browser window you started it in.",
-          "Toggle anytime with Alt+Shift+T without hunting for the toolbar icon.",
+          "Does not inject timers into third-party websites, so strict Content Security Policy headers on banking, AWS, or Stripe dashboards never block it.",
+          "Keeps each browser window independent so background work never disrupts your active display window.",
+          "Starts and stops instantly with Alt+Shift+T.",
         ],
       },
       {
         id: "multiple-configs-playlists",
         heading: "Can you save 2 or more different tab rotation configs?",
         paragraphs: [
-          "Yes. Older tab rotators stored a single global interval in browser storage, forcing you to reconfigure everything whenever you switched tasks. In Tab Revolver, you can save your Current Window as a named Playlist with its own URLs and per-tab timings.",
-          "For example, keep one playlist for Morning Standup (60s on Jira, 45s on Sales KPIs) and another for On-Call Triage (10s on Uptime, 30s on Error Logs). Pick whichever config you need from the popup dropdown, or pair it with our [Edge installation guide](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge) and [fullscreen TV playbook](/blog/setup-office-tv-dashboard-slideshow-fullscreen).",
+          "Yes, and this is usually where basic tab rotators fall short. Most single-purpose extensions store one global timer in local storage. If you need 15-second rotations for incident triage in the morning and 90-second rotations for executive KPIs in the afternoon, you have to retype the number and reopen your tabs every time.",
+          "In Tab Revolver, you can save your Current Window as a named Playlist with its own list of URLs and per-tab second durations. Keep one config called DevOps Alerts and a second config called Weekly Metrics, then switch between them directly from the popup dropdown. If you deploy on Microsoft Edge, check our [Edge add-in installation walkthrough](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge), or see our [TV wallboard guide](/blog/setup-office-tv-dashboard-slideshow-fullscreen) for auto-boot setups.",
         ],
         image: {
           src: "/screenshots/ext/popup-custom.png",
           alt: "Tab Revolver popup Custom interval tab displaying individual second boxes for 5 tabs",
-          caption: "Custom interval view in the Tab Revolver popup showing individual timers per tab.",
+          caption:
+            "Custom interval view in the Tab Revolver popup showing individual timers per tab.",
           width: 780,
           height: 1060,
           compact: true,
@@ -262,35 +313,49 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: "how-to-rotate-chrome",
-        heading: "How to start rotating tabs in Chrome in under a minute",
+        heading: "How to rotate tabs in Chrome in under a minute",
         paragraphs: [
-          "If you use Google Chrome, Brave, or another Chromium browser, setup takes three quick steps (also shown on the [how it works section](/#how-it-works)):",
+          "Whether you run Google Chrome, Microsoft Edge, Brave, or Arc, setup takes three steps (also summarized on the [how it works section](/#how-it-works)):",
         ],
         steps: [
           {
             title: "Install Tab Revolver from the Chrome Web Store",
             detail:
-              "Click Add to Chrome on the store page and pin the extension to your toolbar.",
+              "Click Add to Chrome on the official listing and pin the extension icon to your toolbar.",
           },
           {
-            title: "Open your tabs or select a saved playlist",
+            title: "Choose Current Window or a saved playlist",
             detail:
-              "Leave it on Current Window to rotate whatever tabs are open, or choose a saved playlist from the dropdown.",
+              "Leave the dropdown on Current Window to cycle open tabs, or pick a saved playlist if you have multiple configurations.",
           },
           {
-            title: "Click Start Rotation (or press Alt+Shift+T)",
+            title: "Pick Fixed or Custom interval and click Start Rotation",
             detail:
-              "Your tabs begin cycling automatically. Click Stop Rotation whenever you want to pause.",
+              "Select 5s, 10s, 30s, or enter any custom number of seconds, then click Start Rotation (or press Alt+Shift+T).",
           },
         ],
         image: {
           src: "/screenshots/ext/popup-fixed.png",
           alt: "Tab Revolver popup Fixed interval tab set to 30 seconds with Start Rotation button",
-          caption: "Fixed interval presets (5s, 10s, 30s, other) and Start Rotation button.",
+          caption:
+            "Fixed interval presets (5s, 10s, 30s, other) and Start Rotation button.",
           width: 780,
           height: 1060,
           compact: true,
         },
+      },
+      {
+        id: "sync-and-edge-cases",
+        heading: "Syncing configs across devices and handling tricky tabs",
+        paragraphs: [
+          "Core preferences such as your default rotation interval, interval mode, Skip pinned tabs setting, and Startup Playlist live in `chrome.storage.sync`. If you sign into the same Chrome or Edge browser profile on two computers, those preferences follow you automatically. Signing in inside Tab Revolver also syncs full named playlists across machines, which helps when you edit a URL list at your desk and want it running on a conference-room display.",
+          "There are a few browser rules worth knowing up front so you do not waste time debugging them. Extensions in Chrome and Edge cannot open or script internal `chrome://` or `edge://` settings pages, so Tab Revolver skips those URLs when launching a playlist. Also, if a background tab was discarded by Chrome Memory Saver, the extension waits until that tab finishes reloading before running any scroll jump.",
+        ],
+        bullets: [
+          "Rotating a single tab? Use Refresh tab on rotation with a 30s or 60s timer if you only need an auto-refreshing monitor, though rotation works best with 2 or more open tabs.",
+          "Need a single pass instead of an endless loop? Change Rotation mode from Loop continuously to Only once in Settings.",
+          "Compare all options on our [features section](/#features) or read the [TV wallboard checklist](/blog/setup-office-tv-dashboard-slideshow-fullscreen).",
+        ],
       },
     ],
     faqs: [
@@ -298,6 +363,11 @@ export const BLOG_POSTS: BlogPost[] = [
         question: "Is there a chrome://flags option to auto-switch tabs?",
         answer:
           "No. Neither chrome://flags nor edge://flags has a native tab rotator setting. You need an extension built on the browser Tabs API.",
+      },
+      {
+        question: "Can I have different rotation speeds for two different sets of tabs?",
+        answer:
+          "Yes. Save each set of URLs and durations as its own Playlist in Tab Revolver so you can switch between separate configurations in one click.",
       },
       {
         question: "Does Tab Revolver rotate tabs across all open Chrome windows?",
@@ -327,7 +397,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     publishedAt: "2026-12-03",
     updatedAt: "2026-12-04",
-    readTime: "4 min read",
+    readTime: "6 min read",
     author: {
       name: "Daniela Morales",
       role: "IT & Wallboard Ops Specialist",
@@ -342,58 +412,79 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "wallboard-checklist",
         heading: "Why most office TV carousels break after a day",
         paragraphs: [
-          "Anyone who has plugged a mini-PC into an office TV knows the three ways wallboards fail: Windows or macOS reboots overnight and leaves an empty desktop, a dashboard session times out, or a tall page sits stuck at the header while the real chart is 600 pixels lower.",
-          "[Tab Revolver](/) handles all three directly inside the extension settings, without needing external kiosk software. Check the full [use cases overview](/#use-cases) to see common team setups.",
+          "Anyone who has plugged a stick PC or Mac mini into a wall-mounted TV knows the three ways browser carousels fall apart over a week. First, Windows Update or a power blip restarts the machine overnight and leaves you staring at an empty desktop. Second, a billing or analytics dashboard expires its session token and sits on a login screen. Third, a tall report opens at the very top while the chart your team actually watches sits 700 pixels further down the page.",
+          "[Tab Revolver](/) addresses all three inside extension settings without requiring extra digital signage subscriptions or custom scripts. You can see common team setups on our [use cases page](/#use-cases).",
         ],
       },
       {
         id: "startup-playlist-setup",
         heading: "Configuring Startup Playlist and Auto-Start on Boot",
         paragraphs: [
-          "Set up your wallboard browser once so it recovers automatically after power outages or OS updates:",
+          "Spend five minutes configuring startup recovery once so your display machine comes back on its own after any reboot:",
         ],
         steps: [
           {
             title: "Save your wallboard tabs as a Playlist",
             detail:
-              "Open your Grafana, Stripe, GA4, or announcement pages in one window, click Save in the Tab Revolver popup, and name the playlist (for example, Reception TV).",
+              "Open your Grafana, Stripe, GA4, or announcement pages in one browser window, save them as a named playlist (for example, Reception TV), and verify that none of the URLs are internal chrome:// or edge:// links.",
           },
           {
-            title: "Pick your Startup Playlist in Settings",
+            title: "Enable Auto-start rotation and Startup Playlist",
             detail:
-              "Open Tab Revolver Settings, scroll to Startup, choose your playlist under Startup Playlist, and check Auto-start rotation.",
+              "Open Tab Revolver Settings, scroll to Startup, choose your playlist under Startup Playlist, and flip on Auto-start rotation. The service worker reads those sync settings on browser launch and opens your tabs automatically.",
           },
           {
-            title: "Enable Refresh tab on rotation",
+            title: "Turn on Refresh tab on rotation",
             detail:
-              "Turn on Refresh tab on rotation so live charts fetch fresh data right before appearing on screen.",
+              "Under Rotations, enable Refresh tab on rotation so live charts pull fresh data and keep session cookies active each time a tab becomes visible.",
           },
           {
             title: "Launch Chrome or Edge in fullscreen",
             detail:
-              "Press F11 (or add --start-fullscreen to your startup shortcut) so the browser opens edge-to-edge without toolbars.",
+              "Press F11 after launching, or add --start-fullscreen to your Windows startup shortcut target so the browser boots directly into edge-to-edge mode.",
           },
         ],
         image: {
           src: "/screenshots/ext/options-playlists.png",
           alt: "Tab Revolver options page listing open tabs in Current Window with 10 second intervals",
-          caption: "Managing open tabs and interval type inside Tab Revolver options.",
+          caption:
+            "Managing open tabs and interval type inside Tab Revolver options.",
           width: 1660,
           height: 1060,
         },
       },
       {
         id: "scroll-and-memory-tips",
-        heading: "Scrolling tall reports and protecting battery or memory",
+        heading: "Scrolling tall reports and protecting display memory",
         paragraphs: [
-          "When a KPI table or Grafana panel sits halfway down a page, you can save a target scroll position per tab inside your Tab Revolver playlist. Each time that tab rotates into view, the extension scrolls directly to your chosen Y-offset instead of leaving it at the top.",
-          "If you are running Edge or Chrome on a compact stick PC or Raspberry Pi, combine Custom intervals (for example, 15s on lightweight status pages and 60s on heavy BI charts) with Skip pinned tabs so background admin pages never steal screen time. New to Edge setup? Follow our [Microsoft Edge tab rotator guide](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge) first, or read all [frequently asked questions](/#faq).",
+          "When the KPI table you care about sits halfway down a long Notion doc or Grafana page, you can store a target scroll Y-offset per URL inside your playlist. Whenever Tab Revolver switches to that tab, it waits until the page finishes loading, clamps the target against the viewport height so it never overshoots on smaller TVs, and scrolls straight to the chart.",
+          "If your display runs on an entry-level mini-PC with 4 GB or 8 GB of RAM, keep open tabs focused to the 4 to 8 dashboards people actually read, and mix shorter 15-second status pages with 60-second BI boards using Custom intervals. Pair that with Skip pinned tabs if IT keeps a remote management tab pinned in the corner.",
         ],
+        table: {
+          headers: ["Display Scenario", "Recommended Interval", "Key Settings"],
+          rows: [
+            ["Engineering NOC (Grafana + Uptime)", "15s status / 45s metrics", "Custom interval + Refresh tab on rotation"],
+            ["Reception / Lobby Signage", "30s to 60s per slide", "Startup Playlist + Auto-start + F11 fullscreen"],
+            ["Sales & Revenue Wallboard", "45s to 90s per board", "Refresh tab on rotation + Target scroll position"],
+          ],
+        },
         bullets: [
-          "Disable OS sleep and screen saver on the display machine so the HDMI output stays awake.",
-          "Keep Refresh tab on rotation enabled for pages that expire auth tokens.",
-          "Use the [Tab Revolver blog](/blog) guides whenever you onboard a new wallboard screen.",
+          "Disable OS sleep, screen lock, and HDMI power-saving timers on the display PC.",
+          "Turn off Chrome Memory Saver or Edge Sleeping Tabs on dedicated TV machines so heavy BI tabs do not get discarded between rotations.",
+          "New to Edge? Start with our [Microsoft Edge tab rotator install guide](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge), compare [native vs extension rotation](/blog/do-you-need-an-extension-to-rotate-tabs-in-chrome-and-edge), or review the [homepage FAQ](/#faq).",
         ],
+      },
+      {
+        id: "os-kiosk-checklist",
+        heading: "OS startup checklist for Windows, macOS, and Linux displays",
+        paragraphs: [
+          "Tab Revolver handles browser-side recovery once Chrome or Edge starts, so the only remaining piece is making sure your operating system actually opens the browser after a reboot without stalling on a login prompt.",
+          "On Windows mini-PCs, place a shortcut to `msedge.exe` or `chrome.exe` inside `shell:startup` (`Win + R`, type `shell:startup`) and append `--start-fullscreen` to the Target field. On macOS, add Google Chrome or Microsoft Edge to System Settings under General > Login Items and turn off Reopen windows when logging back in if old crash dialogs ever block startup. On Ubuntu or Raspberry Pi OS, add a `.desktop` entry in `~/.config/autostart/` with `--start-fullscreen --noerrdialogs`.",
+        ],
+        callout: {
+          title: "What if a TV dashboard gets stuck on an SSO login screen?",
+          body: "Most SaaS dashboards expire sessions after 7 to 30 days even when refreshed regularly. Keep a small wireless keyboard paired to the display PC or bookmark the team SSO page as a pinned tab (with Skip pinned tabs enabled) so IT can re-authenticate in 10 seconds without rebuilding the playlist.",
+        },
       },
     ],
     faqs: [
@@ -406,6 +497,11 @@ export const BLOG_POSTS: BlogPost[] = [
         question: "Can I scroll down to a specific chart on a long dashboard?",
         answer:
           "Yes. In your playlist tab settings, you can set a scroll position per URL so Tab Revolver jumps straight to that section when the tab becomes active.",
+      },
+      {
+        question: "Does Tab Revolver work on one monitor while I use another monitor?",
+        answer:
+          "Yes. Rotation tracks each browser window separately, so a fullscreen window dragged onto a secondary TV cycles on its own while you work normally on your primary screen.",
       },
     ],
     relatedSlugs: [
