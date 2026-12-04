@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { ScreenshotsShowcase } from "@/components/ScreenshotsShowcase";
 import { TabRevolverDemo } from "@/components/TabRevolverDemo";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import {
@@ -327,7 +328,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Features Grid */}
+            {/* Features Grid */}
         <section id="features" className="border-t border-black/6 px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
@@ -364,10 +365,29 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Product Screenshots */}
+        <section className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl">
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Inside the Extension
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
+                Designed for speed &amp; clarity
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-neutral-600">
+                Explore the extension popup, per-tab interval editor, saved
+                playlists, and multi-device sync.
+              </p>
+            </div>
+            <ScreenshotsShowcase />
+          </div>
+        </section>
+
         {/* How It Works */}
         <section
           id="how-it-works"
-          className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24"
+          className="border-t border-black/6 bg-white px-6 py-20 sm:py-24"
         >
           <div className="mx-auto max-w-5xl">
             <div className="mx-auto max-w-2xl text-center">
