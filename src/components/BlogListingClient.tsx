@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import type { BlogPost } from "@/lib/blog";
 
 export function BlogListingClient({
@@ -57,7 +58,10 @@ export function BlogListingClient({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedTag(tag)}
+                onClick={() => {
+                  setSelectedTag(tag);
+                  trackEvent("blog_filter_tag", { tag });
+                }}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? "bg-[#1A1A1A] text-white"
@@ -79,6 +83,11 @@ export function BlogListingClient({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onBlur={() => {
+              if (query.trim()) {
+                trackEvent("blog_search", { search_term: query.trim() });
+              }
+            }}
             placeholder="Search guides..."
             aria-label="Search blog guides"
             className="w-full rounded-full border border-black/10 bg-[#FAFAFA] py-2 pr-4 pl-9 text-xs text-[#1A1A1A] placeholder:text-neutral-400 focus:border-[#1A1A1A] focus:bg-white focus:outline-none"
@@ -91,6 +100,9 @@ export function BlogListingClient({
         <section aria-label="Featured guide">
           <Link
             href={`/blog/${featured.slug}`}
+            data-track="blog_card_click"
+            data-track-location="blog_featured"
+            data-track-label={featured.slug}
             className="group grid gap-6 overflow-hidden rounded-3xl border border-black/10 bg-white p-5 sm:p-7 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.12)] transition-all hover:border-black/25 md:grid-cols-12 md:items-center"
           >
             <div className="md:col-span-6 space-y-4">
@@ -177,6 +189,9 @@ export function BlogListingClient({
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
+                data-track="blog_card_click"
+                data-track-location="blog_grid"
+                data-track-label={post.slug}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-black/8 bg-white transition-all hover:border-black/20 hover:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.12)]"
               >
                 <div className="overflow-hidden border-b border-black/6 bg-[#F5F5F0]">

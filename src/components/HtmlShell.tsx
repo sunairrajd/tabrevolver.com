@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/constants";
 
 const geistSans = Geist({
@@ -57,6 +58,7 @@ export function HtmlShell({
             gtag('js', new Date());
           `}
         </Script>
+        <AnalyticsTracker />
         {children}
       </body>
     </html>

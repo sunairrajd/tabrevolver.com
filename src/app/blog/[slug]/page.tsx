@@ -301,6 +301,9 @@ export default async function BlogPostPage({
                     href={CHROME_WEB_STORE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track="cta_install_click"
+                    data-track-location="blog_sidebar"
+                    data-track-label={post.slug}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1A1A1A] px-3 py-2 text-xs font-semibold text-white hover:bg-neutral-800"
                   >
                     <span>Install Extension</span>
@@ -618,6 +621,9 @@ export default async function BlogPostPage({
                     href={CHROME_WEB_STORE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track="cta_install_click"
+                    data-track-location="blog_inline_cta"
+                    data-track-label={post.slug}
                     className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1A1A1A] hover:bg-neutral-100"
                   >
                     <span>Install Tab Revolver Free</span>
@@ -625,6 +631,8 @@ export default async function BlogPostPage({
                   </a>
                   <Link
                     href="/blog"
+                    data-track="blog_index_click"
+                    data-track-location="blog_inline_cta"
                     className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-white/10"
                   >
                     <span>All Guides</span>
@@ -646,6 +654,9 @@ export default async function BlogPostPage({
                       <Link
                         key={rel.slug}
                         href={`/blog/${rel.slug}`}
+                        data-track="blog_read_next_click"
+                        data-track-location="blog_read_next"
+                        data-track-label={rel.slug}
                         className="group rounded-2xl border border-black/8 bg-white p-5 transition-all hover:border-black/25"
                       >
                         <span className="text-xs font-medium text-neutral-500">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import type { FaqItem } from "@/lib/constants";
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
@@ -16,7 +17,14 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
             <button
               type="button"
               aria-expanded={isOpen}
-              onClick={() => setOpenIndex(isOpen ? null : idx)}
+              onClick={() => {
+                const nextOpen = isOpen ? null : idx;
+                setOpenIndex(nextOpen);
+                trackEvent("faq_toggle", {
+                  question: faq.question,
+                  expanded: nextOpen !== null,
+                });
+              }}
               className="flex w-full items-center justify-between gap-4 text-left"
             >
               <span className="text-base font-semibold text-[#1A1A1A]">

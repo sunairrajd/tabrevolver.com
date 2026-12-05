@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Pause, Play, RefreshCw, SkipForward } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 interface DemoTab {
   id: string;
@@ -105,11 +106,14 @@ export function TabRevolverDemo({ labels }: TabRevolverDemoProps) {
   const selectTab = (index: number) => {
     setActiveIndex(index);
     setElapsedMs(0);
+    trackEvent("demo_tab_select", { tab_id: DEMO_TABS[index].id });
   };
 
   const nextTab = () => {
-    setActiveIndex((idx) => (idx + 1) % DEMO_TABS.length);
+    const nextIdx = (activeIndex + 1) % DEMO_TABS.length;
+    setActiveIndex(nextIdx);
     setElapsedMs(0);
+    trackEvent("demo_next_tab", { tab_id: DEMO_TABS[nextIdx].id });
   };
 
   const progressPct = Math.min(100, (elapsedMs / durationMs) * 100);
@@ -185,7 +189,11 @@ export function TabRevolverDemo({ labels }: TabRevolverDemoProps) {
             </span>
             <button
               type="button"
-              onClick={() => setIsPlaying((p) => !p)}
+              onClick={() => {
+                const next = !isPlaying;
+                setIsPlaying(next);
+                trackEvent("demo_play_pause", { state: next ? "play" : "pause" });
+              }}
               aria-label={isPlaying ? "Pause rotation" : "Resume rotation"}
               className="rounded-full p-1 text-neutral-700 hover:bg-neutral-100"
             >

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Link2 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function ReadingProgressBar() {
   const [progress, setProgress] = useState(0);
@@ -43,6 +44,7 @@ export function CopyLinkButton({ url }: { url: string }) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      trackEvent("blog_share_copy", { url });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard failures in restricted contexts

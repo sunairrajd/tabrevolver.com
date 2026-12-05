@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface ScreenshotItem {
   id: string;
@@ -36,7 +37,10 @@ export function ScreenshotsShowcase({ tabs, badge }: ScreenshotsShowcaseProps) {
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => setActiveId(item.id)}
+              onClick={() => {
+                setActiveId(item.id);
+                trackEvent("screenshot_tab_select", { screenshot_id: item.id });
+              }}
               className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all ${
                 isActive
                   ? "bg-[#1A1A1A] text-white shadow-xs"
