@@ -88,7 +88,8 @@ export function HomePageView({ locale }: { locale: Locale }) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Tab Revolver",
-    url: pageUrl,
+    alternateName: ["TabRevolver", "tabrevolver.com"],
+    url: `${SITE_URL}/`,
     inLanguage: locale,
   };
 
