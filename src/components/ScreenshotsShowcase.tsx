@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ChromeWebStoreIcon } from "@/components/BrandIcons";
 import { trackEvent } from "@/lib/analytics";
 
 interface ScreenshotItem {
@@ -73,8 +74,9 @@ export function ScreenshotsShowcase({ tabs, badge }: ScreenshotsShowcaseProps) {
               {current.description}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-[#1A1A1A]">
-            {badge}
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-[#1A1A1A]">
+            <ChromeWebStoreIcon className="h-3.5 w-3.5 shrink-0" />
+            <span>{badge}</span>
           </span>
         </div>
       </div>

@@ -8,9 +8,9 @@ import {
   Calendar,
   ChevronRight,
   Clock,
-  Globe,
   Hash,
 } from "lucide-react";
+import { ChromeIcon, ChromeWebStoreIcon } from "@/components/BrandIcons";
 import {
   CopyLinkButton,
   ReadingProgressBar,
@@ -250,7 +250,7 @@ export default async function BlogPostPage({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
           >
-            <Globe className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+            <ChromeIcon className="h-4 w-4 shrink-0" />
             <span>Add to Chrome &amp; Edge</span>
           </a>
         </div>
@@ -306,6 +306,7 @@ export default async function BlogPostPage({
                     data-track-label={post.slug}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1A1A1A] px-3 py-2 text-xs font-semibold text-white hover:bg-neutral-800"
                   >
+                    <ChromeWebStoreIcon className="h-4 w-4 shrink-0" />
                     <span>Install Extension</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </a>
@@ -626,6 +627,7 @@ export default async function BlogPostPage({
                     data-track-label={post.slug}
                     className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1A1A1A] hover:bg-neutral-100"
                   >
+                    <ChromeWebStoreIcon className="h-4 w-4 shrink-0" />
                     <span>Install Tab Revolver Free</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -711,9 +713,10 @@ export default async function BlogPostPage({
               href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#1A1A1A] hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-[#1A1A1A] hover:underline"
             >
-              Chrome Web Store
+              <ChromeWebStoreIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Chrome Web Store</span>
             </a>
           </div>
         </div>

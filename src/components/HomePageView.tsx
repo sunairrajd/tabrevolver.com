@@ -3,18 +3,16 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  Globe,
   Layers,
-  MousePointerClick,
   RefreshCw,
   ScrollText,
-  Sparkles,
   Star,
   Timer,
   Tv,
   X,
   Zap,
 } from "lucide-react";
+import { ChromeIcon, ChromeWebStoreIcon } from "@/components/BrandIcons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ScreenshotsShowcase } from "@/components/ScreenshotsShowcase";
 import { TabRevolverDemo } from "@/components/TabRevolverDemo";
@@ -213,7 +211,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
               data-track-label={dict.nav.cta}
               className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
             >
-              <Globe className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+              <ChromeIcon className="h-4 w-4 shrink-0" />
               <span>{dict.nav.cta}</span>
             </a>
           </div>
@@ -229,7 +227,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
           />
           <div className="mx-auto max-w-5xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs">
-              <span className="h-2 w-2 rounded-full bg-[#84CC16]" />
+              <ChromeIcon className="h-3.5 w-3.5 shrink-0" />
               <span>{dict.hero.badge}</span>
             </div>
 
@@ -251,7 +249,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 data-track-label={dict.hero.primaryCta}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#1A1A1A] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-neutral-800"
               >
-                <Globe className="h-5 w-5" aria-hidden="true" />
+                <ChromeWebStoreIcon className="h-5 w-5 shrink-0" />
                 <span>{dict.hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -605,7 +603,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
         <section className="border-t border-black/6 bg-[#1A1A1A] px-6 py-20 text-white">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-neutral-200">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <ChromeWebStoreIcon className="h-3.5 w-3.5 shrink-0" />
               <span>{dict.finalCta.badge}</span>
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -624,7 +622,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 data-track-label={dict.finalCta.button}
                 className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-[#1A1A1A] transition-colors hover:bg-neutral-100"
               >
-                <MousePointerClick className="h-4 w-4" aria-hidden="true" />
+                <ChromeIcon className="h-4 w-4 shrink-0" />
                 <span>{dict.finalCta.button}</span>
               </a>
             </div>
@@ -688,9 +686,10 @@ export function HomePageView({ locale }: { locale: Locale }) {
               data-track="cta_install_click"
               data-track-location="footer"
               data-track-label={dict.footer.storeLink}
-              className="font-medium text-[#1A1A1A] hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-[#1A1A1A] hover:underline"
             >
-              {dict.footer.storeLink}
+              <ChromeWebStoreIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>{dict.footer.storeLink}</span>
             </a>
           </div>
         </div>

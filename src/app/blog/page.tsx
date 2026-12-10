@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Globe } from "lucide-react";
+import { ChromeIcon, ChromeWebStoreIcon } from "@/components/BrandIcons";
 import { BlogListingClient } from "@/components/BlogListingClient";
 import { BLOG_POSTS, getAllBlogTags } from "@/lib/blog";
 import { CHROME_WEB_STORE_URL, SITE_URL } from "@/lib/constants";
@@ -142,7 +142,7 @@ export default function BlogIndexPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
           >
-            <Globe className="h-4 w-4 text-neutral-300" aria-hidden="true" />
+            <ChromeIcon className="h-4 w-4 shrink-0" />
             <span>Add to Chrome &amp; Edge</span>
           </a>
         </div>
@@ -220,9 +220,10 @@ export default function BlogIndexPage() {
               href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#1A1A1A] hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-[#1A1A1A] hover:underline"
             >
-              Chrome Web Store
+              <ChromeWebStoreIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Chrome Web Store</span>
             </a>
           </div>
         </div>
