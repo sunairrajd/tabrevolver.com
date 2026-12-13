@@ -5,27 +5,36 @@ export type AnalyticsParams = Record<
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 /**
- * Push a structured event to GTM's dataLayer safely.
+ * Emit an event to both GTM's dataLayer (Custom Event) and gtag('event', ...).
  */
 export function trackEvent(event: string, params: AnalyticsParams = {}): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
 
-  const cleaned: Record<string, unknown> = {
-    event,
+  const payload: Record<string, string | number | boolean> = {
     page_path: window.location.pathname,
   };
 
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) {
-      cleaned[key] = value;
+      payload[key] = value;
     }
   }
 
-  window.dataLayer.push(cleaned);
+  // GTM Custom Event trigger payload
+  window.dataLayer.push({
+    event,
+    ...payload,
+  });
+
+  // GA4 / gtag event payload
+  if (typeof window.gtag === "function") {
+    window.gtag("event", event, payload);
+  }
 }

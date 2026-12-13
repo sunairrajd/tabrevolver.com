@@ -54,8 +54,8 @@ export function HtmlShell({
         <Script id="gtm-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+            window.gtag = function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
           `}
         </Script>
         <AnalyticsTracker />

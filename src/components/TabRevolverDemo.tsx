@@ -106,14 +106,14 @@ export function TabRevolverDemo({ labels }: TabRevolverDemoProps) {
   const selectTab = (index: number) => {
     setActiveIndex(index);
     setElapsedMs(0);
-    trackEvent("demo_tab_select", { tab_id: DEMO_TABS[index].id });
+    trackEvent("clicked_demo_tab", { tab_id: DEMO_TABS[index].id });
   };
 
   const nextTab = () => {
     const nextIdx = (activeIndex + 1) % DEMO_TABS.length;
     setActiveIndex(nextIdx);
     setElapsedMs(0);
-    trackEvent("demo_next_tab", { tab_id: DEMO_TABS[nextIdx].id });
+    trackEvent("clicked_demo_next", { tab_id: DEMO_TABS[nextIdx].id });
   };
 
   const progressPct = Math.min(100, (elapsedMs / durationMs) * 100);
@@ -192,7 +192,7 @@ export function TabRevolverDemo({ labels }: TabRevolverDemoProps) {
               onClick={() => {
                 const next = !isPlaying;
                 setIsPlaying(next);
-                trackEvent("demo_play_pause", { state: next ? "play" : "pause" });
+                trackEvent("clicked_demo_play_pause", { state: next ? "play" : "pause" });
               }}
               aria-label={isPlaying ? "Pause rotation" : "Resume rotation"}
               className="rounded-full p-1 text-neutral-700 hover:bg-neutral-100"

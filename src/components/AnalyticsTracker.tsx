@@ -4,8 +4,7 @@ import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 /**
- * Global delegated click listener for links and elements tagged with data-track.
- * Keeps Server Components free of client wrappers while capturing CTA and nav clicks.
+ * Global delegated click listener for CTAs, navigation, and outbound links.
  */
 export function AnalyticsTracker() {
   useEffect(() => {
@@ -24,11 +23,11 @@ export function AnalyticsTracker() {
             : undefined;
 
         trackEvent(eventName, {
-          location: trackedEl.dataset.trackLocation,
-          label:
+          cta_location: trackedEl.dataset.trackLocation,
+          cta_label:
             trackedEl.dataset.trackLabel ||
             trackedEl.textContent?.trim().slice(0, 80),
-          href,
+          destination_url: href,
           locale: document.documentElement.lang || "en",
         });
         return;
@@ -41,26 +40,26 @@ export function AnalyticsTracker() {
       const label = anchor.textContent?.trim().slice(0, 80);
 
       if (href.includes("chromewebstore.google.com")) {
-        trackEvent("cta_install_click", {
-          location: anchor.closest("header")
+        trackEvent("clicked_download_cta", {
+          cta_location: anchor.closest("header")
             ? "header"
             : anchor.closest("footer")
               ? "footer"
               : "page_body",
-          label,
-          href,
+          cta_label: label,
+          destination_url: href,
           locale: document.documentElement.lang || "en",
         });
       } else if (href.startsWith("http") && !href.includes("tabrevolver.com")) {
-        trackEvent("outbound_click", {
-          label,
-          href,
+        trackEvent("clicked_outbound_link", {
+          cta_label: label,
+          destination_url: href,
         });
       }
     };
 
-    document.addEventListener("click", handleClick, { passive: true });
-    return () => document.removeEventListener("click", handleClick);
+    document.addEventListener("click", handleClick, { capture: true, passive: true });
+    return () => document.removeEventListener("click", handleClick, { capture: true });
   }, []);
 
   return null;

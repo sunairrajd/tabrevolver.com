@@ -20,7 +20,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               onClick={() => {
                 const nextOpen = isOpen ? null : idx;
                 setOpenIndex(nextOpen);
-                trackEvent("faq_toggle", {
+                trackEvent("clicked_faq_toggle", {
                   question: faq.question,
                   expanded: nextOpen !== null,
                 });

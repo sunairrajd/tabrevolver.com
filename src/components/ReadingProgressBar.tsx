@@ -44,7 +44,7 @@ export function CopyLinkButton({ url }: { url: string }) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      trackEvent("blog_share_copy", { url });
+      trackEvent("clicked_blog_share_copy", { url });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard failures in restricted contexts

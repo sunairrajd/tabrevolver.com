@@ -60,7 +60,7 @@ export function BlogListingClient({
                 aria-selected={active}
                 onClick={() => {
                   setSelectedTag(tag);
-                  trackEvent("blog_filter_tag", { tag });
+                  trackEvent("clicked_blog_filter", { tag });
                 }}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
@@ -100,7 +100,7 @@ export function BlogListingClient({
         <section aria-label="Featured guide">
           <Link
             href={`/blog/${featured.slug}`}
-            data-track="blog_card_click"
+            data-track="clicked_blog_card"
             data-track-location="blog_featured"
             data-track-label={featured.slug}
             className="group grid gap-6 overflow-hidden rounded-3xl border border-black/10 bg-white p-5 sm:p-7 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.12)] transition-all hover:border-black/25 md:grid-cols-12 md:items-center"
@@ -189,7 +189,7 @@ export function BlogListingClient({
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                data-track="blog_card_click"
+                data-track="clicked_blog_card"
                 data-track-location="blog_grid"
                 data-track-label={post.slug}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-black/8 bg-white transition-all hover:border-black/20 hover:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.12)]"

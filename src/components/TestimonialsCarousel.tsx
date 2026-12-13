@@ -12,7 +12,7 @@ export function TestimonialsCarousel({ items }: { items: TestimonialItem[] }) {
   const prev = () => {
     const nextIdx = (index - 1 + items.length) % items.length;
     setIndex(nextIdx);
-    trackEvent("testimonial_navigate", {
+    trackEvent("clicked_testimonial_nav", {
       direction: "prev",
       author: items[nextIdx].author,
     });
@@ -20,7 +20,7 @@ export function TestimonialsCarousel({ items }: { items: TestimonialItem[] }) {
   const next = () => {
     const nextIdx = (index + 1) % items.length;
     setIndex(nextIdx);
-    trackEvent("testimonial_navigate", {
+    trackEvent("clicked_testimonial_nav", {
       direction: "next",
       author: items[nextIdx].author,
     });

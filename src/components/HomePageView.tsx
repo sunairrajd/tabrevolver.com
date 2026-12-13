@@ -129,7 +129,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
           >
             <a
               href="#features"
-              data-track="nav_click"
+              data-track="clicked_nav_link"
               data-track-location="header"
               data-track-label="features"
               className="transition-colors hover:text-[#1A1A1A]"
@@ -138,7 +138,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </a>
             <a
               href="#how-it-works"
-              data-track="nav_click"
+              data-track="clicked_nav_link"
               data-track-location="header"
               data-track-label="how_it_works"
               className="transition-colors hover:text-[#1A1A1A]"
@@ -147,7 +147,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </a>
             <a
               href="#use-cases"
-              data-track="nav_click"
+              data-track="clicked_nav_link"
               data-track-location="header"
               data-track-label="use_cases"
               className="transition-colors hover:text-[#1A1A1A]"
@@ -156,7 +156,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </a>
             <a
               href="#faq"
-              data-track="nav_click"
+              data-track="clicked_nav_link"
               data-track-location="header"
               data-track-label="faq"
               className="transition-colors hover:text-[#1A1A1A]"
@@ -165,7 +165,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </a>
             <Link
               href="/blog"
-              data-track="nav_click"
+              data-track="clicked_nav_link"
               data-track-location="header"
               data-track-label="blog"
               className="transition-colors hover:text-[#1A1A1A]"
@@ -187,7 +187,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                     key={loc}
                     href={LOCALE_LABELS[loc].path}
                     hrefLang={loc}
-                    data-track="language_switch"
+                    data-track="clicked_language_switch"
                     data-track-location="header"
                     data-track-label={loc}
                     className={`rounded-full px-2.5 py-1 transition-colors ${
@@ -206,7 +206,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
               href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              data-track="cta_install_click"
+              data-track="clicked_download_cta"
               data-track-location="header"
               data-track-label={dict.nav.cta}
               className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
@@ -244,7 +244,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 href={CHROME_WEB_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-track="cta_install_click"
+                data-track="clicked_download_cta"
                 data-track-location="hero_primary"
                 data-track-label={dict.hero.primaryCta}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#1A1A1A] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-neutral-800"
@@ -256,7 +256,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
 
               <a
                 href="#how-it-works"
-                data-track="cta_secondary_click"
+                data-track="clicked_secondary_cta"
                 data-track-location="hero_secondary"
                 data-track-label={dict.hero.secondaryCta}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-black/12 bg-white px-6 py-3.5 text-sm sm:text-base font-medium text-[#1A1A1A] transition-colors hover:bg-neutral-50"
@@ -556,7 +556,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
               </div>
               <Link
                 href="/blog"
-                data-track="blog_index_click"
+                data-track="clicked_blog_index"
                 data-track-location="home_guides_section"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A1A1A] hover:underline"
               >
@@ -570,7 +570,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  data-track="blog_card_click"
+                  data-track="clicked_blog_card"
                   data-track-location="home_guides_section"
                   data-track-label={post.slug}
                   className="group flex flex-col justify-between rounded-2xl border border-black/8 bg-[#FAFAFA] p-6 transition-all hover:border-black/20 hover:bg-white"
@@ -617,7 +617,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 href={CHROME_WEB_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-track="cta_install_click"
+                data-track="clicked_download_cta"
                 data-track-location="footer_banner"
                 data-track-label={dict.finalCta.button}
                 className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-[#1A1A1A] transition-colors hover:bg-neutral-100"
@@ -652,7 +652,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
                 key={loc}
                 href={LOCALE_LABELS[loc].path}
                 hrefLang={loc}
-                data-track="language_switch"
+                data-track="clicked_language_switch"
                 data-track-location="footer"
                 data-track-label={loc}
                 className={
@@ -669,7 +669,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
             </span>
             <Link
               href="/blog"
-              data-track="footer_click"
+              data-track="clicked_footer_link"
               data-track-location="footer"
               data-track-label="blog"
               className="hover:text-[#1A1A1A]"
@@ -683,7 +683,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
               href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              data-track="cta_install_click"
+              data-track="clicked_download_cta"
               data-track-location="footer"
               data-track-label={dict.footer.storeLink}
               className="inline-flex items-center gap-1.5 font-medium text-[#1A1A1A] hover:underline"
