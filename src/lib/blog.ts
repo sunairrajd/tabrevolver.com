@@ -68,10 +68,10 @@ export const BLOG_POSTS: BlogPost[] = [
     featured: true,
     category: "Microsoft Edge",
     tags: ["Microsoft Edge", "Installation", "Monitors"],
-    title: "How to Install and Use a Tab Rotator Add-In in Microsoft Edge",
-    seoTitle: "Install Tab Revolver Add-In for Microsoft Edge (Setup Guide)",
+    title: "How to Install and Use a Tab Rotator Add-On in Microsoft Edge",
+    seoTitle: "Install Tab Revolver Add-On for Microsoft Edge (Setup Guide)",
     description:
-      "Step-by-step guide to installing the Tab Revolver add-in on Microsoft Edge, setting fixed or per-tab intervals, keeping dashboards fresh, and running fullscreen monitors.",
+      "Step-by-step guide to installing the Tab Revolver add-on on Microsoft Edge, setting fixed or per-tab intervals, keeping dashboards fresh, and running fullscreen monitors.",
     keywords: [
       "install revolver add in",
       "tab rotator edge extension",
@@ -96,10 +96,10 @@ export const BLOG_POSTS: BlogPost[] = [
     sections: [
       {
         id: "can-edge-rotate-tabs",
-        heading: "Does Microsoft Edge run Chrome tab rotator add-ins?",
+        heading: "Does Microsoft Edge run Chrome tab rotator add-ons?",
         paragraphs: [
           "Yes. Microsoft Edge runs on the same Chromium engine as Google Chrome, which means Manifest V3 extensions published on the Chrome Web Store install and run in Edge without any wrapper or compatibility tool. You do not need Google Chrome installed on the computer at all.",
-          "People often look for a separate Microsoft Edge Add-ons download for [Tab Revolver](/), or wonder if an Edge add-in behaves differently from the Chrome version. Underneath, Edge uses the exact same `chrome.tabs`, `chrome.alarms`, and `chrome.storage` APIs. Once installed, the popup, keyboard shortcut, and settings behave the same way on Windows, macOS, and Linux.",
+          "People often look for a separate Microsoft Edge Add-ons download for [Tab Revolver](/), or wonder if an Edge add-on behaves differently from the Chrome version. Underneath, Edge uses the exact same `chrome.tabs`, `chrome.alarms`, and `chrome.storage` APIs. Once installed, the popup, keyboard shortcut, and settings behave the same way on Windows, macOS, and Linux.",
         ],
         callout: {
           title: "One Edge banner to click past the first time",
@@ -108,7 +108,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: "how-to-install-edge",
-        heading: "How to install the Tab Revolver add-in in Microsoft Edge",
+        heading: "How to install the Tab Revolver add-on in Microsoft Edge",
         paragraphs: [
           "On a standard workstation or office display PC, installation takes less than a minute. If your company blocks public extension stores on a kiosk machine, you can also load the unpacked extension folder directly in Edge Developer mode.",
         ],
@@ -184,7 +184,7 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "permissions-and-troubleshooting",
         heading: "Permissions explained and common Edge troubleshooting",
         paragraphs: [
-          "Before rolling out an add-in on company computers, IT admins usually check `manifest.json` to see what permissions the extension asks for. Tab Revolver requests five standard Manifest V3 permissions, each tied to one specific behavior:",
+          "Before rolling out an add-on on company computers, IT admins usually check `manifest.json` to see what permissions the extension asks for. Tab Revolver requests five standard Manifest V3 permissions, each tied to one specific behavior:",
         ],
         table: {
           headers: ["Permission", "Why Tab Revolver needs it", "What happens without it"],
@@ -299,7 +299,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Can you save 2 or more different tab rotation configs?",
         paragraphs: [
           "Yes, and this is usually where basic tab rotators fall short. Most single-purpose extensions store one global timer in local storage. If you need 15-second rotations for incident triage in the morning and 90-second rotations for executive KPIs in the afternoon, you have to retype the number and reopen your tabs every time.",
-          "In Tab Revolver, you can save your Current Window as a named Playlist with its own list of URLs and per-tab second durations. Keep one config called DevOps Alerts and a second config called Weekly Metrics, then switch between them directly from the popup dropdown. If you deploy on Microsoft Edge, check our [Edge add-in installation walkthrough](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge), or see our [TV wallboard guide](/blog/setup-office-tv-dashboard-slideshow-fullscreen) for auto-boot setups.",
+          "In Tab Revolver, you can save your Current Window as a named Playlist with its own list of URLs and per-tab second durations. Keep one config called DevOps Alerts and a second config called Weekly Metrics, then switch between them directly from the popup dropdown. If you deploy on Microsoft Edge, check our [Edge add-on installation walkthrough](/blog/how-to-install-and-use-tab-rotator-in-microsoft-edge), or see our [TV wallboard guide](/blog/setup-office-tv-dashboard-slideshow-fullscreen) for auto-boot setups.",
         ],
         image: {
           src: "/screenshots/ext/popup-custom.png",

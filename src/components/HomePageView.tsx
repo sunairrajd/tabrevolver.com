@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ChromeIcon, ChromeWebStoreIcon } from "@/components/BrandIcons";
+import { DemoVideoEmbed } from "@/components/DemoVideoEmbed";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ScreenshotsShowcase } from "@/components/ScreenshotsShowcase";
 import { TabRevolverDemo } from "@/components/TabRevolverDemo";
@@ -475,10 +476,32 @@ export function HomePageView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        {/* Demo Video */}
+        <section className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                {dict.video.eyebrow}
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl">
+                {dict.video.title}
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-neutral-600">
+                {dict.video.subtitle}
+              </p>
+            </div>
+            <DemoVideoEmbed
+              videoId="sh_VpBeNWjM"
+              title={dict.video.title}
+              playLabel={dict.video.playLabel}
+            />
+          </div>
+        </section>
+
         {/* Use Cases */}
         <section
           id="use-cases"
-          className="border-t border-black/6 bg-[#FAFAFA] px-6 py-20 sm:py-24"
+          className="border-t border-black/6 bg-white px-6 py-20 sm:py-24"
         >
           <div className="mx-auto max-w-5xl">
             <div className="mx-auto max-w-2xl text-center">

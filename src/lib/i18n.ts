@@ -73,6 +73,12 @@ export interface LocaleDictionary {
     title: string;
     steps: { step: string; title: string; desc: string }[];
   };
+  video: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    playLabel: string;
+  };
   useCases: {
     eyebrow: string;
     title: string;
@@ -112,7 +118,7 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
     seo: {
       title: "Tab Revolver – Tab Rotator & Auto-Rotate for Chrome & Edge",
       description:
-        "Install the Tab Revolver add-in for Chrome & Edge. A fast tab rotator extension to auto-rotate tabs, cycle dashboards in fullscreen, and power office TVs.",
+        "Install the Tab Revolver add-on for Chrome & Edge. A fast tab rotator extension to auto-rotate tabs, cycle dashboards in fullscreen, and power office TVs.",
       keywords: [
         "tab revolver",
         "tab rotator",
@@ -134,7 +140,7 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
       cta: "Add to Chrome & Edge",
     },
     hero: {
-      badge: "Chrome & Microsoft Edge Add-In • Manifest V3",
+      badge: "Chrome & Microsoft Edge Add-On • Manifest V3",
       h1: "Revolve tabs & dashboards on autopilot.",
       subtitle:
         "A lightweight tab rotator extension for Chrome and Microsoft Edge. Automatically cycle through open tabs at custom speeds, auto-reload stale dashboards, and run fullscreen slideshows on any monitor or TV.",
@@ -267,7 +273,7 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
       steps: [
         {
           step: "1",
-          title: "Install the Add-In in One Click",
+          title: "Install the Add-On in One Click",
           desc: "Download Tab Revolver from the Chrome Web Store. Microsoft Edge supports it natively—just click Add Extension.",
         },
         {
@@ -281,6 +287,13 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
           desc: "Click Start Rotation (and press F11 for fullscreen) to turn your monitor or office TV into a continuous slideshow.",
         },
       ],
+    },
+    video: {
+      eyebrow: "Demo Video",
+      title: "Watch Tab Revolver in action",
+      subtitle:
+        "See how to set rotation intervals, switch playlists, and cycle browser tabs hands-free in under two minutes.",
+      playLabel: "Play Tab Revolver demo video",
     },
     useCases: {
       eyebrow: "Everyday Workflows",
@@ -351,7 +364,7 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
         {
           question: "How do I install and use Tab Revolver on Microsoft Edge?",
           answer:
-            "Open the Tab Revolver listing on the Chrome Web Store in Microsoft Edge and click Get / Add Extension (Edge supports Chrome add-ins natively). Then open your tabs, pick an interval, and click Start Rotation.",
+            "Open the Tab Revolver listing on the Chrome Web Store in Microsoft Edge and click Get / Add Extension (Edge supports Chrome add-ons natively). Then open your tabs, pick an interval, and click Start Rotation.",
         },
         {
           question: "Can I save multiple rotation configs or playlists?",
@@ -567,6 +580,13 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
           desc: "「Start Rotation」をクリックするだけ。F11で全画面表示にすれば社内モニター用スライドショーの完成です。",
         },
       ],
+    },
+    video: {
+      eyebrow: "デモ動画",
+      title: "Tab Revolver の動作を見る",
+      subtitle:
+        "回転間隔の設定からタブの自動切り替えまでの流れを動画で確認できます。",
+      playLabel: "Tab Revolver デモ動画を再生",
     },
     useCases: {
       eyebrow: "活用シーン",
@@ -842,6 +862,13 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
         },
       ],
     },
+    video: {
+      eyebrow: "Video de demostración",
+      title: "Mira Tab Revolver en acción",
+      subtitle:
+        "Descubre cómo configurar intervalos y rotar pestañas automáticamente en Chrome y Edge.",
+      playLabel: "Reproducir video de Tab Revolver",
+    },
     useCases: {
       eyebrow: "Flujos diarios",
       title: "Ideal para equipos, operaciones y TVs",
@@ -1115,6 +1142,13 @@ export const DICTIONARIES: Record<Locale, LocaleDictionary> = {
           desc: "Clique em Iniciar Rotação (e F11 para tela cheia) para exibir seus indicadores continuamente.",
         },
       ],
+    },
+    video: {
+      eyebrow: "Vídeo de demonstração",
+      title: "Veja o Tab Revolver em ação",
+      subtitle:
+        "Confira como definir intervalos e alternar abas automaticamente no Chrome e Edge.",
+      playLabel: "Reproduzir vídeo do Tab Revolver",
     },
     useCases: {
       eyebrow: "Fluxos diários",
